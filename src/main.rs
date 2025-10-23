@@ -17,6 +17,7 @@ struct Interface;
 
 impl LibinputInterface for Interface {
     fn open_restricted(&mut self, path: &Path, flags: i32) -> Result<OwnedFd, i32> {
+        // TODO: Investigate flags further
         println!("Opening {} with flags {}", path.display(), flags);
         let read_only = (O_RDONLY != 0) & (flags != 0);
         let read_write = (O_RDWR != 0) & (flags != 0);
